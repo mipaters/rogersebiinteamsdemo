@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rogers EBI · Executive Daily Brief (Demo)</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Demo control bar (presenter chrome, not part of the customer experience) -->
+  <header class="demo-bar">
+    <div class="brand">
+      <span class="brand-mark">R</span>
+      <div>
+        <div class="brand-title">Rogers EBI <span class="muted">· Executive Daily Brief</span></div>
+        <div class="brand-sub">Vision prototype · synthetic internal data · Microsoft + Rogers</div>
+      </div>
+    </div>
+    <div class="persona-picker" id="personaPicker" aria-label="Select executive"></div>
+    <nav class="view-toggle" role="tablist">
+      <button data-view="teams" class="active" role="tab">Teams experience</button>
+      <button data-view="brief" role="tab">Daily Brief page</button>
+      <button data-view="arch" role="tab">Architecture</button>
+    </nav>
+    <div class="demo-actions">
+      <button class="ghost" id="replayNotif" title="Replay the 7:00 AM notification">🔔 Replay 7:00 AM</button>
+      <button class="ghost" id="openSettings" title="Demo settings">⚙</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="view-teams" class="view active"></section>
+    <section id="view-brief" class="view"></section>
+    <section id="view-arch" class="view"></section>
+  </main>
+
+  <!-- Overlays -->
+  <div id="toastHost" class="toast-host"></div>
+  <div id="drawerHost"></div>
+  <div id="modalHost"></div>
+
+  <!-- Plain scripts (no build step) so the demo runs by double-clicking index.html -->
+  <script src="js/data/personas.js"></script>
+  <script src="js/data/briefs.js"></script>
+  <script src="js/data/architecture.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/brief.js"></script>
+  <script src="js/arch.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
