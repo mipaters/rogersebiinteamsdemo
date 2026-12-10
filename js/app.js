@@ -25,6 +25,7 @@ EBI.UI = {
     t.onclick = () => { onClick && onClick(); t.remove(); }; h.appendChild(t);
     setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 500); }, 9000);
   },
+  phoneHost() { return EBI.Phone && EBI.Phone.active() ? document.getElementById("phOverlay") : null; },
   drawer(title, html, wireFn) {
     const host = document.getElementById("drawerHost");
     host.innerHTML = `<div class="scrim"></div><aside class="drawer"><div class="dr-head"><h3>${title}</h3><button class="icon" data-close>✕</button></div><div class="dr-body">${html}</div></aside>`;
@@ -41,6 +42,7 @@ EBI.UI = {
     host.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { actions[+b.dataset.a].fn(); close(); });
   },
   askDrawer(pid, prefill) {
+    if (EBI.UI.phoneHost()) return EBI.Phone.ask(prefill);
     const b = EBI.BRIEFS[pid], hist = [];
     const d = EBI.UI.drawer("💬 Ask EBI", `<p class="muted small">Answers come only from your approved brief and certified metrics. Anything else is routed to an analyst.</p>
       <div class="thread" id="dThread"></div><div class="sugs">${b.questions.map(q => `<button class="chip-btn" data-q="${EBI.esc(q)}">${EBI.esc(q)}</button>`).join("")}</div>
@@ -60,7 +62,14 @@ EBI.UI = {
 };
 
 EBI.App = (() => {
-  let pid = "ceo", view = "teams";
+  let pid = "ceo", view = "teams", device = "phone";
+  function renderUser() { device === "phone" ? EBI.Phone.render(pid) : EBI.Teams.render(pid); }
+  function notifyUser() { device === "phone" ? EBI.Phone.notify() : EBI.Teams.notify(); }
+  function setDevice(d) {
+    device = d; EBI.Store.setSettings({ device: d });
+    document.querySelectorAll("#deviceToggle button").forEach(b => b.classList.toggle("active", b.dataset.device === d));
+    renderUser(); if (view === "teams") setTimeout(notifyUser, 500);
+  }
   function picker() {
     const el = document.getElementById("personaPicker");
     el.innerHTML = `<span class="pp-l">Viewing as</span>` + EBI.PERSONAS.map(p => `<button class="pp ${p.id === pid ? "active" : ""}" data-p="${p.id}" title="${EBI.esc(EBI.displayName(p))} · ${EBI.esc(p.title)}"><span class="avatar xs" style="background:${p.color}">${p.initials}</span>${p.role}</button>`).join("");
@@ -68,14 +77,16 @@ EBI.App = (() => {
   }
   function setPersona(id) {
     pid = id; picker(); document.getElementById("drawerHost").innerHTML = "";
-    EBI.Teams.render(pid);
+    renderUser();
     EBI.Brief.render(document.getElementById("view-brief"), pid, {});
-    setTimeout(() => { if (view === "teams") EBI.Teams.notify(); }, 700);
+    setTimeout(() => { if (view === "teams") notifyUser(); }, 700);
   }
   function setView(v) {
     view = v;
     document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
     document.querySelectorAll(".view-toggle button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+    document.getElementById("deviceToggle").style.visibility = v === "teams" ? "visible" : "hidden";
+    if (v === "teams" && device === "phone") EBI.Phone.fit();
     if (v === "brief") EBI.Brief.render(document.getElementById("view-brief"), pid, {});
     if (v === "arch") EBI.Arch.render();
     window.scrollTo(0, 0);
@@ -106,11 +117,14 @@ EBI.App = (() => {
     const qp = new URLSearchParams(location.search);
     if (qp.get("persona") && EBI.BRIEFS[qp.get("persona")]) pid = qp.get("persona");
     document.querySelectorAll(".view-toggle button").forEach(b => b.onclick = () => setView(b.dataset.view));
-    document.getElementById("replayNotif").onclick = () => { setView("teams"); EBI.Teams.notify(); };
+    document.getElementById("replayNotif").onclick = () => { setView("teams"); notifyUser(); };
+    device = EBI.Store.settings().device || (qp.get("device") === "desktop" ? "desktop" : "phone");
+    if (qp.get("device")) device = qp.get("device") === "desktop" ? "desktop" : "phone";
+    document.querySelectorAll("#deviceToggle button").forEach(b => { b.classList.toggle("active", b.dataset.device === device); b.onclick = () => setDevice(b.dataset.device); });
     document.getElementById("openSettings").onclick = settings;
     setPersona(pid);
     if (qp.get("view")) setView(qp.get("view"));
   }
-  return { init, setView, get pid() { return pid; } };
+  return { init, setView, get pid() { return pid; }, get device() { return device; } };
 })();
 document.addEventListener("DOMContentLoaded", EBI.App.init);

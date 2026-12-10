@@ -11,12 +11,14 @@ A clickable demo of an **Executive Business Intelligence (EBI) Daily Brief** for
 - **Deep links:** `index.html?persona=cfo&view=brief` · `?persona=cto&view=arch`
   - personas: `ceo, cfo, coo, cto, cio, ciso, chro`
   - views: `teams, brief, arch`
+  - device (Teams view): `phone` (default) or `desktop`, for example `?persona=ceo&device=desktop`
 
 ## What's in the demo
 
 | View | What the executive sees |
 |---|---|
-| **Teams experience** | A Teams shell with a pinned **EBI Daily Brief** chat. A 7:00 AM toast and an Adaptive-Card-style brief (Big Story, Also today, KPI tiles, Outside-in). They can chat with EBI in the thread or open the **Daily Brief** tab. |
+| **Teams experience: 📱 Phone (default)** | Laptop layout: the exec's phone running Teams on the left, the big screen on the right. The 7:00 AM notification lands on the lock screen; tapping through opens the pinned EBI chat with a mobile card and Ask EBI. **Open Daily Brief ↗** opens the full brief on the right, where Customize, Share and Flag work as normal. Ask EBI buttons in the brief send the question to the phone chat. A scene bar above the right pane jumps between the 5 demo scenes. |
+| **Teams experience: 🖥 Desktop** | A Teams shell with a pinned **EBI Daily Brief** chat. A 7:00 AM toast and an Adaptive-Card-style brief (Big Story, Also today, KPI tiles, Outside-in). They can chat with EBI in the thread or open the **Daily Brief** tab. |
 | **Daily Brief page** | The full brief: Big Story, Big 3, TL;DR, KPI watchlist with sparklines, Outside-in news, decisions, and meeting prep. Each story shows *what changed → why it matters → evidence → what we don't know yet → next question*, plus a confidence level and sources. Story actions: Ask EBI, Track, Pin, Flag for data team, Share, Make slides. |
 | **Customize view** | Show, hide or reorder sections. Pick a detail level (Headlines, Standard or Deep dive), the KPI watchlist, Outside-in topics, and delivery time and channel. Settings are saved per executive in localStorage. |
 | **Architecture** | Experience → Orchestrator → 7 specialist agents → Trust, over Rogers systems and public sources. Click an agent to see how it's built, its model, tools, guardrails and connected systems, and to **chat with it**. Click a system to see which agents use it. **Play the daily run** animates the 8-step pipeline. |
@@ -34,7 +36,8 @@ js/data/architecture.js    Agents, Rogers systems, public sources, daily-run flo
 js/charts.js               Dependency-free SVG sparkline/line/bar charts
 js/chat.js                 Chat engine: grounded offline answers + optional live Azure OpenAI
 js/store.js                Per-persona customization + settings (localStorage)
-js/teams.js                Teams shell, persistent chat, adaptive card, toast
+js/phone.js                Phone-on-the-left layout: lock screen, Teams chat list, EBI chat; brief opens on the right
+js/teams.js                Teams desktop shell, persistent chat, adaptive card, toast
 js/brief.js                Daily Brief page, story actions, Customize drawer
 js/arch.js                 Architecture view, agent detail + agent chat, daily-run animation
 js/app.js                  Persona picker, view switching, shared UI helpers

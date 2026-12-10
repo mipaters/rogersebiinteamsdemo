@@ -155,6 +155,7 @@ EBI.Teams = (() => {
     EBI.UI.teamsToast({ title: "EBI Daily Brief", body: `Good morning, ${EBI.firstName(p)}. Your brief is ready. Big story: ${b.stories[0].title}`,
       onClick: () => { EBI.App.setView("teams"); openChat("ebi"); } });
   }
-  function refreshCard() { if (state.activeChat === "ebi" && state.tab !== "brief") draw(); else if (!state.activeChat) draw(); }
+  function refreshCard() {
+    if (EBI.App.device === "phone") return EBI.Phone.refresh(); if (state.activeChat === "ebi" && state.tab !== "brief") draw(); else if (!state.activeChat) draw(); }
   return { render, notify, openChat, refreshCard };
 })();
