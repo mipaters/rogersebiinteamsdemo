@@ -158,7 +158,7 @@ EBI.Phone = (() => {
         <div class="pp-agent"><span class="ag-i">${ag.icon}</span><div><b>Behind the scenes: ${e(ag.name)}</b><small>${e(ag.purpose)}</small></div></div></div>
       <div class="pp-grid">
         <div><b>⏱ ${b.readTime}</b><small>to understand what matters today</small></div>
-        <div><b>${b.stories.filter(x => x.isNew).length} new</b><small>stories, ranked for the ${p.role}</small></div>
+        <div><b>${b.stories.filter(x => x.isNew).length} new</b><small>stories, ranked for ${e(EBI.firstName(p))}</small></div>
         <div><b>${b.kpis.length} KPIs</b><small>certified data, as of D-1</small></div>
         <div><b>✓ SME</b><small>reviewed before 7:00 AM</small></div>
       </div>
