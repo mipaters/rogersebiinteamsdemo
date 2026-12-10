@@ -510,5 +510,82 @@ chro: {
     { time: "15:30", title: "Talent review: Group Operations", prep: "Frontline leader bench in the West." }
   ],
   questions: ["Why is Western care attrition rising?", "Which field teams are above 20% overtime?", "What would a flexibility pilot cost?", "Summarize my brief in 3 bullets"]
+},
+/* ------------------------------------------------------- PRESIDENT, WIRELESS */
+wireless: {
+  readTime: "4 min",
+  greeting: "Postpaid is beating plan for the third straight week; the question today is whether the flagship promo is buying growth we can afford.",
+  stories: [
+    { id: "wir-1", big: true, priority: "growth", confidence: "High", isNew: true,
+      title: "Postpaid phone net adds 9% ahead of plan, but 41% of gross adds are on the flagship promo (plan 33%)",
+      summary: "Volume is strong across Rogers and Fido. The mix is the issue: promo-heavy gross adds are lifting cost per gross add to $452 vs $425 plan. You and the CFO decide on the post-Dec 15 promo by Friday (Dec 11).",
+      chart: { type: "line", unit: "%", label: "Flagship promo share of postpaid gross adds (weekly, %)", labels: ["Oct 26","Nov 2","Nov 9","Nov 16","Nov 23","Nov 30","Dec 7"], values: [29,31,32,34,38,40,41], target: 33 },
+      whatChanged: "Postpaid phone net adds reached 18.4K week-to-date (plan 16.9K). The flagship promo share of gross adds rose to 41% (+1 pt WoW, +8 pts vs plan). Rogers brand drove 72% of the volume; Fido 21%.",
+      whyItMatters: "Wireless is carrying the quarter (Adj. EBITDA 102.1% of plan MTD), but if the promo mix holds at 41% through Dec 31, the CFO estimates ~$14M of Q4 EBITDA is given back. A cap protects margin; removing the offer entirely risks the net-add lead going into Boxing Day.",
+      drivers: [
+        { text: "Black Friday demand carried into the first week of December", evidence: "Daily gross adds vs 3-year seasonality · D-1" },
+        { text: "Digital channel converting the promo at 1.6x the store rate", evidence: "Sales channel mart · D-1" },
+        { text: "Two competitors matched the device offer on Dec 3 and Dec 5", evidence: "Outside-in agent · public pricing pages" }
+      ],
+      unknowns: "Promo-acquired customers' 90-day churn is not yet measurable for this cohort; last year's equivalent cohort churned 0.2 pts higher.",
+      nextQuestion: "What happens to net adds and EBITDA if we cap the promo at 35% of gross adds from Dec 16?",
+      sources: ["Sales channel mart · D-1", "Device ledger · D-1", "Finance daily flash · D-1", "Public competitor pricing"], owner: "SVP Sales, Wireless" },
+    { id: "wir-2", priority: "cx", confidence: "Medium", isNew: true,
+      title: "Fido postpaid churn in Quebec up 11 bps in two weeks after a competitor flanker launched a $45/60GB plan",
+      summary: "Total mobile churn is healthy at 0.98%, but Fido in Quebec is the exception. Port-outs are going mainly to one flanker brand.",
+      chart: { type: "line", unit: "%", label: "Fido postpaid churn, Quebec (weekly, %)", labels: ["Oct 26","Nov 2","Nov 9","Nov 16","Nov 23","Nov 30","Dec 7"], values: [1.12,1.10,1.11,1.13,1.15,1.20,1.24], target: 1.15 },
+      whatChanged: "Fido postpaid churn in Quebec reached 1.24% weekly (plan 1.15%). 58% of port-outs went to a single competitor flanker brand that launched a $45/60GB plan on Nov 24.",
+      whyItMatters: "Fido is the main defence in the value segment. Left alone, this costs ~1.8K Fido subscribers in Q4 and pressures blended ARPU if we answer with a broad price cut.",
+      drivers: [
+        { text: "Competitor flanker $45/60GB plan launched Nov 24", evidence: "Outside-in agent · public pricing pages" },
+        { text: "Port-outs concentrated in Montreal and Quebec City", evidence: "Port-out file · D-1" }
+      ],
+      unknowns: "Whether a targeted retention offer to at-risk Fido customers would be enough, or a public price response is needed.",
+      nextQuestion: "How many Fido customers in Quebec are in the at-risk segment, and what would a targeted save offer cost?",
+      sources: ["Port-out file · D-1", "Churn model scores · D-1", "Public competitor pricing"], owner: "GM, Fido" },
+    { id: "wir-3", priority: "cx", confidence: "High", isNew: false,
+      title: "Holiday store traffic up 7% WoW; wait times above 20 minutes in 14 Ontario stores",
+      summary: "Retail is converting well, but long waits on weekends are starting to show in store NPS.",
+      chart: { type: "bar", unit: "min", label: "Avg. weekend wait time by region (min)", labels: ["ON","QC","West","Atl."], values: [21,14,12,9], target: 15 },
+      whatChanged: "Store traffic rose 7% week-over-week. 14 Ontario stores averaged more than 20 minutes of weekend wait time; store transactional NPS dipped 3 points in those stores.",
+      whyItMatters: "The next two weekends are the biggest of the year. Every 5 minutes of wait above 15 minutes cuts walk-in conversion by ~4 pts.",
+      drivers: [
+        { text: "Staffing at 92% of the holiday schedule in the GTA", evidence: "Workforce management · D-1" },
+        { text: "Device setup taking 9 min longer on the flagship launch", evidence: "Store POS + appointment system" }
+      ],
+      unknowns: "How much of the wait would online appointment booking absorb.",
+      nextQuestion: "Which 14 stores are affected, and can we move staff from quieter stores this weekend?",
+      sources: ["Store traffic counters · D-1", "Store tNPS survey · D-1", "Workforce management"], owner: "SVP Retail Ops" }
+  ],
+  takeaways: [
+    "Postpaid phone net adds 18.4K WTD vs 16.9K plan, led by Rogers brand and digital.",
+    "Decide by Dec 11: cap the flagship promo (41% of gross adds vs 33% plan).",
+    "Fido churn in Quebec 1.24% vs 1.15% plan after a competitor flanker launch.",
+    "Ontario store waits above 20 min in 14 stores ahead of the two biggest weekends."
+  ],
+  kpis: [
+    { id: "w1", name: "Postpaid phone net adds (WTD)", value: "18.4K", delta: "+9% vs plan", dir: "up", good: true, status: "on", spark: [12,14,13,15,16,17,18.4] },
+    { id: "w2", name: "Mobile phone churn (MTD)", value: "0.98%", delta: "-3 bps MoM", dir: "down", good: true, status: "on", spark: [1.05,1.03,1.02,1.01,1.0,0.99,0.98] },
+    { id: "w3", name: "Blended mobile ARPU", value: "$57.80", delta: "+0.4% YoY", dir: "up", good: true, status: "on", spark: [57.2,57.3,57.4,57.5,57.6,57.7,57.8] },
+    { id: "w4", name: "Cost per gross add", value: "$452", delta: "+6% vs plan", dir: "up", good: false, status: "off", spark: [412,415,418,421,436,447,452] },
+    { id: "w5", name: "Fido churn, Quebec (weekly)", value: "1.24%", delta: "+11 bps in 2 wks", dir: "up", good: false, status: "off", spark: [1.12,1.10,1.11,1.13,1.15,1.20,1.24] },
+    { id: "w6", name: "5G plan upgrades (WTD)", value: "26.3K", delta: "+12% WoW", dir: "up", good: true, status: "on", spark: [18,19,21,22,23,24,26.3] },
+    { id: "w7", name: "Digital share of sales", value: "34%", delta: "+2 pts MoM", dir: "up", good: true, status: "on", spark: [29,30,31,31,32,33,34] }
+  ],
+  news: [
+    { ...sample("Competitor flanker brand launches $45/60GB plan in Quebec and Ontario", "Company press release", "Competitor pricing"), why: "Directly linked to the rise in Fido churn in Quebec." },
+    { ...sample("Canadian holiday retail sales forecast to grow ~3% year-over-year", "Retail Council of Canada", "Retail / Consumer"), why: "Sets the demand baseline for the last two holiday weekends." },
+    { ...NEWS.crtc, why: "Watch the regulatory tone on competitor complaints; no direct wireless impact today." }
+  ],
+  decisions: [
+    { text: "Decide whether to cap the flagship device promotion after Dec 15", owner: "President, Wireless + CFO", due: "Dec 11" },
+    { text: "Approve a targeted Fido save offer for at-risk Quebec customers", owner: "GM, Fido", due: "Dec 14" }
+  ],
+  calendar: [
+    { time: "8:30", title: "ELT weekly operating review", prep: "Lead with wireless momentum; flag the promo mix decision with the CFO." },
+    { time: "11:00", title: "Promo decision prep with FP&A", prep: "Ask for net adds and EBITDA at a 35% and 33% promo cap." },
+    { time: "15:00", title: "Store visit · Yorkdale", prep: "One of the 14 stores with weekend waits above 20 minutes." }
+  ],
+  questions: ["What if we cap the promo at 35%?", "Why is Fido churn up in Quebec?", "Which stores have the longest waits?", "Summarize my brief in 3 bullets"]
 }
 };
