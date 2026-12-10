@@ -9,7 +9,7 @@ A clickable demo of an **Executive Business Intelligence (EBI) Daily Brief** for
 - **Quickest:** double-click `index.html` (Edge or Chrome).
 - **Local server (recommended in Codespaces):** `npx serve .` or `python -m http.server 8080`, then open the URL.
 - **Deep links:** `index.html?persona=cfo&view=brief` · `?persona=cto&view=arch`
-  - personas: `ceo, cfo, coo, cto, cio, ciso, chro`
+  - personas: `ceo, cfo, coo, wireless, cto, cio, ciso, chro`
   - views: `teams, brief, arch`
   - device (Teams view): `phone` (default) or `desktop`, for example `?persona=ceo&device=desktop`
 
